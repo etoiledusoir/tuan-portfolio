@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tuan Nguyen — Architecte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEDE8;
+    --paper-2:#E6E3DC;
+    --ink:#1A1816;
+    --ink-2:#2A2724;
+    --mid:#6B6863;
+    --line:#D2CEC5;
+    --rule:#BFBAB1;
+    --inv-bg:#0E0D0C;
+    --inv-fg:#E8E5DE;
+    --inv-mid:#8E8A82;
+    --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:"Instrument Serif",ui-serif,Georgia,serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --maxw:1440px;
+    --pad:clamp(20px, 4vw, 56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  /* ─────────── Typography scale ─────────── */
+  .mono{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+  .mono-sm{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+  h1.display{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,184px);line-height:1;letter-spacing:0.01em}
+  h2.section{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-0.015em}
+  h3.project{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(28px,3.4vw,52px);line-height:1.05;letter-spacing:-0.01em}
+  .lede{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.32;letter-spacing:-0.005em;color:var(--ink-2)}
+  p{max-width:62ch}
+  p.body{font-size:15px;line-height:1.65;color:var(--ink-2)}
+
+  /* ─────────── Layout ─────────── */
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .rule{height:1px;background:var(--rule);width:100%}
+  .rule-soft{height:1px;background:var(--line);width:100%}
+
+  /* ─────────── Nav ─────────── */
+  nav.top{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(12px) saturate(120%);
+    -webkit-backdrop-filter:blur(12px) saturate(120%);
+    background:color-mix(in srgb, var(--paper) 80%, transparent);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  nav.top.scrolled{border-color:var(--line)}
+  nav.top .row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px var(--pad);
+    max-width:var(--maxw);margin:0 auto;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  nav.top .brand{display:flex;gap:14px;align-items:baseline}
+  nav.top .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block;transform:translateY(-1px)}
+  nav.top .brand b{font-weight:500;color:var(--ink);letter-spacing:.1em}
+  nav.top .brand span{color:var(--mid)}
+  nav.top ul{list-style:none;display:flex;gap:28px}
+  nav.top ul a{color:var(--mid);position:relative;padding:6px 0;transition:color .2s}
+  nav.top ul a:hover{color:var(--ink)}
+  nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  nav.top ul a:hover::after{transform:scaleX(1)}
+  nav.top .clock{color:var(--mid);font-variant-numeric:tabular-nums}
+  @media (max-width:760px){
+    nav.top ul{display:none}
+    nav.top .clock{display:none}
+  }
+
+  /* ─────────── Hero ─────────── */
+  section.hero{
+    min-height:100svh;
+    padding-top:120px;
+    padding-bottom:40px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;
+  }
+  .hero .meta-top{
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;
+    padding-bottom:32px;
+  }
+  .hero .meta-top div span{display:block;color:var(--mid);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .hero .meta-top div b{font-weight:400;color:var(--ink);font-size:13px;letter-spacing:0;text-transform:none;font-family:var(--sans)}
+  @media (max-width:760px){.hero .meta-top{grid-template-columns:1fr 1fr;gap:18px}}
+
+  .hero h1.display em{font-style:italic;color:var(--ink)}
+  .hero .name-row{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;
+  }
+  .hero .name-row .arrow{font-family:var(--serif);font-size:84px;line-height:1;color:var(--ink);transform:translateY(-12px);font-style:italic}
+  .hero .desc{
+    display:grid;grid-template-columns:1fr 1.4fr;gap:60px;
+    padding-top:48px;align-items:start;
+  }
+  @media (max-width:880px){.hero .desc{grid-template-columns:1fr;gap:24px}}
+  .hero .desc .col-l{display:flex;flex-direction:column;gap:20px}
+  .hero .desc .col-l .available{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);
+    align-self:flex-start;
+  }
+  .hero .desc .col-l .available .pulse{
+    width:7px;height:7px;border-radius:50%;background:#4a8a5b;
+    box-shadow:0 0 0 0 rgba(74,138,91,.4);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(74,138,91,.5)}
+    70%{box-shadow:0 0 0 10px rgba(74,138,91,0)}
+    100%{box-shadow:0 0 0 0 rgba(74,138,91,0)}
+  }
+
+  .scroll-hint{
+    display:flex;justify-content:space-between;align-items:end;
+    padding-top:60px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);
+  }
+  .scroll-hint .down{display:flex;align-items:center;gap:10px}
+  .scroll-hint .down::after{content:"";width:1px;height:36px;background:var(--ink);display:inline-block;animation:tick 2s ease-in-out infinite}
+  @keyframes tick{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+
+  /* ─────────── Index table ─────────── */
+  section.index{padding:80px 0}
+  .index .head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:36px}
+  .index table{width:100%;border-collapse:collapse}
+  .index thead th{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);
+    text-align:left;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);font-weight:400;
+  }
+  .index tbody td{
+    padding:22px 0;border-bottom:1px solid var(--line);vertical-align:top;
+    font-size:15px;color:var(--ink);
+  }
+  .index tbody tr{transition:background .25s}
+  .index tbody tr:hover{background:var(--paper-2)}
+  .index tbody tr:hover td:first-child{padding-left:12px}
+  .index tbody td:first-child{transition:padding-left .25s}
+  .index .col-year{width:90px;font-family:var(--mono);font-size:12px;color:var(--mid)}
+  .index .col-proj{font-family:var(--serif);font-size:22px;line-height:1.15;letter-spacing:-0.005em}
+  .index .col-proj small{display:block;color:var(--mid);font-family:var(--sans);font-size:12px;font-style:normal;margin-top:4px}
+  .index .col-role{color:var(--mid);font-size:13px;width:24%}
+  .index .col-scale{width:110px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--mid)}
+  @media (max-width:760px){
+    .index .col-role{display:none}
+    .index .col-scale{width:80px}
+  }
+
+  /* ─────────── Featured project ─────────── */
+  section.project{padding:120px 0 80px;position:relative}
+  .project .meta-strip{
+    display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+    padding-bottom:28px;border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);
+  }
+  .project .meta-strip .nm{color:var(--ink);font-weight:500}
+  .project .title-block{padding:48px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  @media (max-width:880px){.project .title-block{grid-template-columns:1fr;gap:24px}}
+  .project .title-block .right p{max-width:46ch;color:var(--ink-2);font-size:15px;line-height:1.65}
+
+  .project .lede-block{
+    padding:24px 0 80px;
+    display:grid;grid-template-columns:160px 1fr;gap:48px;
+  }
+  @media (max-width:760px){.project .lede-block{grid-template-columns:1fr}}
+  .project .lede-block .label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:10px}
+  .project .lede-block .lede{max-width:34ch}
+
+  /* image grid */
+  .gallery{display:grid;gap:8px;margin:8px 0}
+  .gallery.g-1{grid-template-columns:1fr}
+  .gallery.g-2{grid-template-columns:1fr 1fr}
+  .gallery.g-asym{grid-template-columns:1.6fr 1fr}
+  @media (max-width:760px){
+    .gallery.g-2,.gallery.g-asym{grid-template-columns:1fr}
+  }
+  .shot{position:relative;overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+  .shot:hover img{transform:scale(1.03)}
+  .shot.tall{aspect-ratio:3/4}
+  .shot.wide{aspect-ratio:16/9}
+  .shot.sq{aspect-ratio:4/3}
+  .shot.hero-shot{aspect-ratio:16/10}
+  .shot .cap{
+    position:absolute;left:14px;bottom:14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:rgba(14,13,12,.55);backdrop-filter:blur(8px);
+    padding:6px 10px;border-radius:2px;opacity:0;transition:opacity .3s;
+  }
+  .shot:hover .cap{opacity:1}
+
+  /* spec table */
+  .specs{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:40px 0;
+  }
+  .specs .cell{background:var(--paper);padding:22px 20px 26px}
+  .specs .cell span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+  .specs .cell b{font-weight:400;font-size:17px;color:var(--ink);font-family:var(--serif);letter-spacing:-0.005em}
+  @media (max-width:760px){.specs{grid-template-columns:repeat(2,1fr)}}
+
+  /* split text + image */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0}
+  @media (max-width:880px){.split{grid-template-columns:1fr;gap:24px}}
+  .split.reverse .text{order:2}
+  .split .text h4{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-0.01em;margin-bottom:16px;font-style:italic}
+  .split .text p{font-size:15px;line-height:1.7;color:var(--ink-2)}
+  .split .text p + p{margin-top:14px}
+
+  /* dark interlude (between projects) */
+  .dark-strip{
+    background:var(--inv-bg);color:var(--inv-fg);
+    padding:120px 0;margin-top:80px;
+  }
+  .dark-strip .quote{
+    font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.6vw,52px);line-height:1.15;letter-spacing:-0.01em;max-width:22ch;
+  }
+  .dark-strip .who{margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--inv-mid)}
+
+  /* ─────────── About ─────────── */
+  section.about{padding:120px 0;border-top:1px solid var(--rule)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+  @media (max-width:880px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about-grid .lede{max-width:30ch}
+  .about-grid .col-r{display:flex;flex-direction:column;gap:48px}
+  .about-grid h5{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);
+    font-weight:400;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px;
+  }
+  .about-grid ul{list-style:none}
+  .about-grid li{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .about-grid li:last-child{border-bottom:none}
+  .about-grid li .yr{font-family:var(--mono);font-size:12px;color:var(--mid)}
+  .about-grid li .what b{font-weight:500;color:var(--ink);font-size:15px;display:block;font-family:var(--sans)}
+  .about-grid li .what span{color:var(--mid);font-size:13px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skills .tag{
+    border:1px solid var(--rule);padding:8px 14px;border-radius:999px;
+    font-size:12px;color:var(--ink-2);background:var(--paper);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .skills .tag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ─────────── Contact / footer ─────────── */
+  section.contact{
+    background:var(--inv-bg);color:var(--inv-fg);
+    padding:140px 0 60px;
+  }
+  .contact h2.section{color:var(--inv-fg)}
+  .contact h2.section em{font-style:italic}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding-top:60px}
+  @media (max-width:760px){.contact .grid{grid-template-columns:1fr;gap:32px}}
+  .contact .grid h5{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--inv-mid);font-weight:400;margin-bottom:18px}
+  .contact .grid a.email{
+    display:inline-block;font-family:var(--serif);font-size:clamp(28px,3.6vw,48px);font-style:italic;
+    background-image:linear-gradient(currentColor,currentColor);
+    background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;
+    transition:background-size .4s;
+  }
+  .contact .grid a.email:hover{background-size:0 1px}
+  .contact .grid .channel{display:block;padding:12px 0;border-bottom:1px solid #2a2724;color:var(--inv-fg);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+  .contact .grid .channel:last-of-type{border-bottom:none}
+  .contact .grid .channel span{color:var(--inv-mid);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .contact .grid .channel:hover{color:#fff}
+  footer.foot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:80px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--inv-mid);
+    flex-wrap:wrap;gap:18px;
+  }
+  footer.foot .marquee{
+    font-family:var(--serif);font-style:italic;font-size:clamp(56px,12vw,180px);line-height:1;
+    color:var(--inv-bg);-webkit-text-stroke:1px var(--inv-mid);
+    letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .marquee-wrap{overflow:hidden;padding:60px 0 30px;border-top:1px solid #2a2724;margin-top:80px}
+  .marquee-wrap .track{display:flex;gap:40px;animation:marquee 40s linear infinite;width:max-content}
+
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ─────────── Reveal on scroll ─────────── */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ─────────── Lightbox ─────────── */
+  .lb{
+    position:fixed;inset:0;background:rgba(14,13,12,.96);
+    display:flex;align-items:center;justify-content:center;
+    z-index:100;opacity:0;pointer-events:none;transition:opacity .3s;
+    padding:5vh 5vw;
+  }
+  .lb.open{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:90vh;object-fit:contain}
+  .lb .close{
+    position:absolute;top:24px;right:24px;color:var(--inv-fg);background:none;border:none;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .lb .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    color:var(--inv-fg);background:none;border:none;cursor:pointer;font-size:32px;font-family:var(--serif);
+    padding:20px;opacity:.6;transition:opacity .2s;
+  }
+  .lb .nav:hover{opacity:1}
+  .lb .nav.prev{left:20px}
+  .lb .nav.next{right:20px}
+  .lb .counter{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    color:var(--inv-mid);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─────────── NAV ─────────── -->
+<nav class="top" id="topnav">
+  <div class="row">
+    <a class="brand" href="#top">
+      <span class="dot"></span>
+      <b>Tuan Nguyen</b>
+      <span>—&nbsp;Architecte</span>
+    </a>
+    <ul>
+      <li><a href="#work">Travaux</a></li>
+      <li><a href="#sherbrooke">Sherbrooke</a></li>
+      <li><a href="#maisonneuve">Maisonneuve</a></li>
+      <li><a href="#lpp">LPP</a></li>
+      <li><a href="#polytechnique">Polytechnique</a></li>
+      <li><a href="#about">À&nbsp;propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="clock"><span id="clock">MTL · --:--</span></div>
+  </div>
+</nav>
+
+<!-- ─────────── HERO ─────────── -->
+<a id="top"></a>
+<section class="hero">
+  <div class="container">
+    <div class="meta-top">
+      <div><span>Index</span><b>2014 — 2026</b></div>
+      <div><span>Basé&nbsp;à</span><b>Montréal, Québec</b></div>
+      <div><span>Pratique</span><b>Architecture institutionnelle, BIM, chargé de projet</b></div>
+      <div><span>Édition</span><b>v.2026 — Portfolio sélectif</b></div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="padding-bottom:24px">Portfolio — Sélection 01 / 04</div>
+      <div class="name-row">
+        <h1 class="display">
+          Tuan<br>
+          Nguyen
+        </h1>
+      </div>
+    </div>
+
+    <div class="desc">
+      <div class="col-l">
+        <p class="body">
+          Architecte établi à Montréal, je conçois et coordonne des projets institutionnels d'envergure —
+          écoles, universités, centres de recherche. Ma pratique combine la rigueur de l'exécution BIM
+          à une sensibilité pour l'enveloppe, la lumière et les seuils.
+        </p>
+      </div>
+      <div class="lede">
+        Sélection de projets construits ou en chantier&nbsp;: pavillon de recherche à
+        l'Université de Sherbrooke, agrandissement de l'aile&nbsp;F du Collège de Maisonneuve,
+        nouvelle école secondaire Louis-Philippe-Paré à Châteauguay,
+        modernisation du pavillon Joseph-Armand-Bombardier à Polytechnique Montréal.
+      </div>
+    </div>
+
+    <div class="container" style="padding:0">
+      <div class="scroll-hint">
+        <span>Défiler</span>
+        <span class="down"></span>
+        <span>01 — Index</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── INDEX ─────────── -->
+<section class="index" id="work">
+  <div class="container">
+    <div class="head">
+      <span class="eyebrow">01 — Index des travaux sélectionnés</span>
+      <span class="mono">6 projets · 2020—2026</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-year">Année</th>
+          <th>Projet</th>
+          <th class="col-scale" style="text-align:right">Budget</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-year">2024—26</td>
+          <td class="col-proj">Agrandissement &amp; modernisation du Palais des congrès de Montréal<small>Desnoyers Mercures Architectes</small></td>
+          <td class="col-scale">—</td>
+        </tr>
+        <tr>
+          <td class="col-year">2022—24</td>
+          <td class="col-proj"><a href="#polytechnique">Agrandissement Joseph-Armand-Bombardier &amp; rénovation Pavillon principal<small>Polytechnique Montréal · Desnoyers Mercures Architectes</small></a></td>
+          <td class="col-scale">180&nbsp;M$</td>
+        </tr>
+        <tr>
+          <td class="col-year">2020—22</td>
+          <td class="col-proj"><a href="#lpp">Nouvelle école secondaire Louis-Philippe-Paré<small>Châteauguay, CSSDGS · Marosi Troy Architectes</small></a></td>
+          <td class="col-scale">220&nbsp;M$</td>
+        </tr>
+        <tr>
+          <td class="col-year">2020—22</td>
+          <td class="col-proj"><a href="#maisonneuve">Agrandissement du Collège de Maisonneuve, aile&nbsp;F<small>CMNV · Marosi Troy Architectes</small></a></td>
+          <td class="col-scale">52&nbsp;M$</td>
+        </tr>
+        <tr>
+          <td class="col-year">2020—22</td>
+          <td class="col-proj">Agrandissement école secondaire Lavoie &amp; primaire Lucille-Teasdale<small>CSSDM · Marosi Troy Architectes</small></td>
+          <td class="col-scale">40&nbsp;M$</td>
+        </tr>
+        <tr>
+          <td class="col-year">2018—22</td>
+          <td class="col-proj"><a href="#sherbrooke">Pavillon de santé de précision et de recherche translationnelle<small>Université de Sherbrooke · Marosi Troy Architectes</small></a></td>
+          <td class="col-scale">65&nbsp;M$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─────────── PROJECT 01 — SHERBROOKE ─────────── -->
+<section class="project" id="sherbrooke">
+  <div class="container">
+    <div class="meta-strip">
+      <span>02 — Projet phare</span>
+      <span class="nm">Pavillon de santé de précision et de recherche translationnelle</span>
+      <span>Sherbrooke, QC · 2018—2022</span>
+    </div>
+
+    <div class="title-block">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:18px">Université de Sherbrooke</span>
+        <h3 class="project">Un instrument<br>de recherche<br>en façade pliée.</h3>
+      </div>
+      <div class="right">
+        <p>
+          Implanté au cœur du campus de la santé, le pavillon PSPRT consolide en un seul lieu
+          les laboratoires de médecine de précision, les espaces collaboratifs et les bureaux de
+          chercheurs. La volumétrie répond à l'échelle hospitalière voisine&nbsp;: une façade haute
+          en panneaux d'aluminium plissé qui filtre la lumière nordique, et un grand
+          hall traversant qui relie les ailes.
+        </p>
+      </div>
+    </div>
+
+    <!-- hero image -->
+    <div class="gallery g-1">
+      <div class="shot hero-shot" data-lb="0">
+        <img src="images/sherbrooke-exterior-2.webp" alt="Vue d'ensemble de la façade et du parvis" />
+        <span class="cap">01 · Façade complète — parvis et sculpture</span>
+      </div>
+    </div>
+
+    <!-- specs -->
+    <div class="specs">
+      <div class="cell"><span>Client</span><b>Université de Sherbrooke</b></div>
+      <div class="cell"><span>Budget</span><b>65 M$ CAD</b></div>
+      <div class="cell"><span>Surface</span><b>≈ 9&thinsp;000 m²</b></div>
+      <div class="cell"><span>Livraison</span><b>2022</b></div>
+    </div>
+
+    <!-- split: corridor + text -->
+    <div class="split">
+      <div class="shot tall" data-lb="1">
+        <img src="images/sherbrooke-passerelle.jpg" alt="Passerelle suspendue en façade de tôle d'aluminium pliée" />
+        <span class="cap">02 · Passerelle suspendue — façade pliée</span>
+      </div>
+      <div class="text">
+        <h4>Une passerelle, un seuil.</h4>
+        <p>
+          La connexion au pavillon voisin a été traitée comme une promenade architecturale&nbsp;: parois
+          de verre dépoli côté nord, fenêtrage continu côté sud, dalle de béton poli au sol.
+          La lecture est calme&nbsp;; la lumière fait le travail.
+        </p>
+        <p>
+          En tant que concepteur principal, j'ai piloté la mise en plan et la conception
+          volumétrique du pavillon, des grands gestes d'implantation jusqu'à la coordination
+          des espaces techniques et de la performance d'enveloppe.
+        </p>
+      </div>
+    </div>
+
+    <!-- second facade -->
+    <div class="gallery g-1">
+      <div class="shot wide" data-lb="2">
+        <img src="images/sherbrooke-facade.jpg" alt="Façade sud du pavillon PSPRT" data-comment-anchor="d28861fd-img" />
+        <span class="cap">03 · Façade sud — entrée principale</span>
+      </div>
+    </div>
+
+    <!-- twin staircase views -->
+    <div class="gallery g-2">
+      <div class="shot sq" data-lb="4a">
+        <img src="images/sherbrooke-hall-stairs.jpg" alt="Hall d'entrée — escalier principal et signalétique UdS" />
+        <span class="cap">04 · Escalier principal — vue vers l'entrée</span>
+      </div>
+      <div class="shot sq" data-lb="4b">
+        <img src="images/sherbrooke-stairs-lounge.jpg" alt="Escalier et lounge — mur de signature PSPRT" />
+        <span class="cap">05 · Lounge — mur de signature du pavillon</span>
+      </div>
+    </div>
+
+    <div class="split reverse">
+      <div class="text">
+        <h4>Le hall, un cœur civique.</h4>
+        <p>
+          Le hall d'entrée se déploie sur trois niveaux autour d'un escalier scénographique adossé
+          à un mur foncé qui porte la signature du pavillon. Les balcons offrent des points de
+          rencontre informels entre chercheurs, étudiants et public — un programme social inscrit
+          dans la coupe.
+        </p>
+        <p>
+          L'éclairage linéaire suit la structure&nbsp;; les lanterneaux en toiture laissent
+          passer la lumière zénithale jusqu'au rez-de-chaussée. Une économie de gestes pour un effet
+          d'ouverture maximal.
+        </p>
+      </div>
+      <div class="shot tall" data-lb="5">
+        <img src="images/sherbrooke-atrium-2.jpg" alt="Vue d'ensemble du hall central" />
+        <span class="cap">06 · Vue d'ensemble — triple hauteur</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────── DARK QUOTE INTERLUDE — removed ─────────── -->
+
+<!-- ─────────── PROJECT 02 — MAISONNEUVE ─────────── -->
+<section class="project" id="maisonneuve">
+  <div class="container">
+    <div class="meta-strip">
+      <span>03 — Projet phare</span>
+      <span class="nm">Agrandissement du Collège de Maisonneuve — Aile&nbsp;F</span>
+      <span>Montréal, QC · 2020—2022</span>
+    </div>
+
+    <div class="title-block">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:18px">Collège de Maisonneuve</span>
+        <h3 class="project">Une nouvelle aile<br>en dialogue<br>avec l'existant.</h3>
+      </div>
+      <div class="right">
+        <p>
+          L'aile&nbsp;F prolonge le bâtiment historique du Collège vers le terrain sportif au nord.
+          Le projet ajoute des laboratoires, des salles de classe et de nouveaux espaces de vie
+          étudiante, tout en redessinant le seuil d'entrée qui donne sur le parvis aménagé.
+        </p>
+      </div>
+    </div>
+
+    <div class="gallery g-1">
+      <div class="shot hero-shot" data-lb="5">
+        <img src="images/maisonneuve-facade.webp" alt="Façade nord de l'aile F inaugurée" />
+        <span class="cap">01 · Façade nord — inauguration septembre 2025</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="cell"><span>Client</span><b>Collège de Maisonneuve</b></div>
+      <div class="cell"><span>Budget</span><b>52 M$ CAD</b></div>
+      <div class="cell"><span>Rôle</span><b>Concepteur — enveloppe &amp; escaliers</b></div>
+      <div class="cell"><span>Livraison</span><b>2025</b></div>
+    </div>
+
+    <div class="split">
+      <div class="text">
+        <h4>Enveloppe en brique pâle, rythme contemporain.</h4>
+        <p>
+          La modulation des baies et le calepinage de la brique reprennent la cadence du bâtiment
+          d'origine, mais s'en affranchissent par leur proportion verticale. Le socle vitré accueille
+          le nouvel atrium étudiant et donne au parvis sa lecture publique.
+        </p>
+        <p>
+          J'ai porté la conception détaillée de l'enveloppe — joints, parements, raccords avec
+          la structure existante — ainsi que celle des deux noyaux d'escaliers, dessinés pour
+          devenir des lieux de pause et de croisement.
+        </p>
+      </div>
+      <div class="shot sq" data-lb="6">
+        <img src="images/maisonneuve-blocf.jpg" alt="Vue trois-quarts de l'aile F — entrée, signalétique Bloc F et passerelle vers le bâtiment d'origine" />
+        <span class="cap">02 · Aile F — entrée et passerelle vers le bâtiment d'origine</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── PROJECT 04 — LOUIS-PHILIPPE-PARÉ ─────────── -->
+<section class="project" id="lpp">
+  <div class="container">
+    <div class="meta-strip">
+      <span>04 — Projet phare</span>
+      <span class="nm">Nouvelle école secondaire Louis-Philippe-Paré</span>
+      <span>Châteauguay, QC · 2020—2022</span>
+    </div>
+
+    <div class="title-block">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:18px">CSSDGS · 2&thinsp;000 élèves</span>
+        <h3 class="project">Une école<br>autour d'une<br>cour habitée.</h3>
+      </div>
+      <div class="right">
+        <p>
+          La nouvelle école secondaire Louis-Philippe-Paré accueille deux mille élèves autour
+          d'une cour intérieure paysagée qui structure l'ensemble du programme. L'aile principale
+          oriente les salles de classe vers le sud&nbsp;: chaque local profite de l'apport solaire et
+          d'une vue sur la cour, dont l'amphithéâtre extérieur prolonge l'enseignement à l'air
+          libre.
+        </p>
+      </div>
+    </div>
+
+    <div class="gallery g-1">
+      <div class="shot hero-shot" data-lb="lpp1">
+        <img src="images/lpp-courtyard.png" alt="Cour intérieure de l'école Louis-Philippe-Paré, façade courbe et amphithéâtre extérieur" />
+        <span class="cap">01 · Cour intérieure — façade courbe et amphithéâtre</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="cell"><span>Client</span><b>CSSDGS</b></div>
+      <div class="cell"><span>Budget</span><b>220 M$ CAD</b></div>
+      <div class="cell"><span>Rôle</span><b>Concepteur · Enveloppe, atrium, labos</b></div>
+      <div class="cell"><span>Livraison</span><b>2022</b></div>
+    </div>
+
+    <div class="split">
+      <div class="text">
+        <h4>L'enveloppe comme partition graphique.</h4>
+        <p>
+          Les panneaux de revêtement composite alternent un blanc cassé avec un bleu cobalt en
+          accents verticaux — une cadence qui rappelle un code-barres et qui dynamise une longue
+          façade sans en briser la lecture. Les baies vitrées toute hauteur ouvrent les circulations
+          sur la cour&nbsp;; les classes profitent d'un fenêtrage en bandeau, calibré pour la lumière
+          de travail.
+        </p>
+        <p>
+          J'ai porté la conception des espaces lumineux de l'atrium, des escaliers architecturaux
+          ainsi que d'autres lieux du programme — salles de classe et laboratoires — jusqu'à la
+          livraison des plans d'exécution.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="specs" style="grid-template-columns:1fr 1fr;margin:0">
+          <div class="cell"><span>Programme</span><b>Salles de classe · Laboratoires · Gymnases</b></div>
+          <div class="cell"><span>Capacité</span><b>≈ 2&thinsp;000 élèves</b></div>
+          <div class="cell"><span>Bureau</span><b>Marosi Troy Architectes</b></div>
+          <div class="cell"><span>Localisation</span><b>Châteauguay, QC</b></div>
+        </div>
+        <p class="body" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">
+          Programme &amp; portée — fiche technique
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── PROJECT 05 — POLYTECHNIQUE ─────────── -->
+<section class="project" id="polytechnique">
+  <div class="container">
+    <div class="meta-strip">
+      <span>05 — Projet phare</span>
+      <span class="nm">Agrandissement Joseph-Armand-Bombardier &amp; rénovation du Pavillon principal</span>
+      <span>Polytechnique Montréal · 2022—2024</span>
+    </div>
+
+    <div class="title-block">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:18px">Polytechnique Montréal</span>
+        <h3 class="project">Un volume technique<br>au pied de la<br>tour emblématique.</h3>
+      </div>
+      <div class="right">
+        <p>
+          L'agrandissement du pavillon Joseph-Armand-Bombardier densifie le campus de l'Université
+          de Montréal au pied de la tour emblématique d'Ernest&nbsp;Cormier. Le projet combine la
+          construction d'un volume neuf de laboratoires et la rénovation lourde du pavillon principal
+          adjacent.
+        </p>
+      </div>
+    </div>
+
+    <div class="gallery g-1">
+      <div class="shot hero-shot" data-lb="7">
+        <img src="images/polytechnique-aerial.jpg" alt="Vue aérienne — pavillon neuf au pied de la tour Cormier" />
+        <span class="cap">01 · Insertion urbaine — vue aérienne</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="cell"><span>Client</span><b>Polytechnique Montréal</b></div>
+      <div class="cell"><span>Budget</span><b>180 M$ CAD</b></div>
+      <div class="cell"><span>Rôle</span><b>Coordonnateur BIM · Exécution</b></div>
+      <div class="cell"><span>Bureau</span><b>NFOE · DMA · Provencher Roy</b></div>
+    </div>
+
+    <div class="gallery g-2">
+      <div class="shot sq" data-lb="8">
+        <img src="images/polytechnique-garden.jpg" alt="Jardin entre les pavillons" />
+        <span class="cap">02 · Jardin de l'entre-deux pavillons</span>
+      </div>
+      <div class="shot sq" data-lb="9">
+        <img src="images/polytechnique-courtyard.png" alt="Cour étudiante et talus paysager" />
+        <span class="cap">03 · Cour étudiante &amp; talus paysager</span>
+      </div>
+    </div>
+
+    <div class="split reverse">
+      <div class="text">
+        <h4>Un toit qui prolonge le paysage.</h4>
+        <p>
+          Au-dessus du nouveau volume, le toit paysager vert n'est pas un geste décoratif&nbsp;:
+          c'est une cinquième façade — visible depuis la tour Cormier et les pavillons voisins —
+          qui inscrit le pavillon dans la continuité du Mont-Royal. Substrat, drainage, plantation
+          indigène et cheminements ont été travaillés ensemble pour offrir un fragment habitable
+          du paysage montréalais en plein cœur du campus.
+        </p>
+        <p>
+          J'ai pris en charge la coordination et le développement technique du toit vert — détails
+          d'étanchéité, raccords avec la structure, intégration des équipements — ainsi que la
+          mise au point des escaliers architecturaux qui dialoguent avec ce paysage en altitude.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="specs" style="grid-template-columns:1fr 1fr;margin:0">
+          <div class="cell"><span>Toit vert</span><b>Substrat extensif · plantes indigènes</b></div>
+          <div class="cell"><span>Stratégie</span><b>Cinquième façade habitée</b></div>
+          <div class="cell"><span>Rôle</span><b>Coord. technique &amp; détails</b></div>
+          <div class="cell"><span>Livraison</span><b>2024</b></div>
+        </div>
+        <p class="body" style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)">
+          Paysage en toiture — coordination technique
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────── ABOUT ─────────── -->
+<section class="about" id="about">
+  <div class="container">
+    <span class="eyebrow" style="display:block;margin-bottom:36px">06 — À propos</span>
+
+    <div class="about-grid">
+      <p class="lede">
+        Architecte formé en philosophie, je conçois et coordonne des projets institutionnels
+        depuis dix ans à Montréal — d'abord chez Marosi&nbsp;Troy puis chez Desnoyers&nbsp;Mercures.
+      </p>
+
+      <div class="col-r">
+        <div>
+          <h5>Expérience</h5>
+          <ul>
+            <li><div class="yr">2022—25</div><div class="what"><b>Desnoyers Mercures Architectes</b><span>Coordonnateur BIM · Chargé de projets</span></div></li>
+            <li><div class="yr">2017—22</div><div class="what"><b>Marosi Troy Architectes</b><span>Coordonnateur BIM · Chargé de projets</span></div></li>
+            <li><div class="yr">2014—16</div><div class="what"><b>Groupe Marchand Architecture Design</b><span>Concepteur · Modélisation 3D</span></div></li>
+            <li><div class="yr">été 2014</div><div class="what"><b>Saia Barbarese Topouzanov Architectes</b><span>Concepteur — Concours Le Diamant</span></div></li>
+            <li><div class="yr">2006—13</div><div class="what"><b>Cégep de Sherbrooke</b><span>Enseignant en philosophie · Coordonnateur de département</span></div></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Formation</h5>
+          <ul>
+            <li><div class="yr">2016—18</div><div class="what"><b>Université McGill</b><span>Maîtrise professionnelle en architecture</span></div></li>
+            <li><div class="yr">2013—16</div><div class="what"><b>Université de Montréal</b><span>Baccalauréat en architecture</span></div></li>
+            <li><div class="yr">2004—06</div><div class="what"><b>Université de Montréal</b><span>Maîtrise en philosophie</span></div></li>
+            <li><div class="yr">2001—04</div><div class="what"><b>Université de Montréal</b><span>Baccalauréat en philosophie</span></div></li>
+            <li><div class="yr">2022·23</div><div class="what"><b>Formation continue</b><span>BIM One (2022) · Autodesk University (2023)</span></div></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Reconnaissance</h5>
+          <ul>
+            <li><div class="yr">2017</div><div class="what"><b>Solar Decathlon China — TeamMTL</b><span>Premier prix · Architecture &amp; Communication (McGill / Concordia)</span></div></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Outils &amp; logiciels</h5>
+          <div class="skills">
+            <span class="tag">Revit</span>
+            <span class="tag">Dynamo</span>
+            <span class="tag">Rhinoceros</span>
+            <span class="tag">Grasshopper</span>
+            <span class="tag">3ds Max</span>
+            <span class="tag">SketchUp</span>
+            <span class="tag">AutoCAD</span>
+            <span class="tag">Photoshop</span>
+            <span class="tag">Illustrator</span>
+            <span class="tag">Unreal Engine</span>
+            <span class="tag">Ableton Live</span>
+            <span class="tag">Max MSP</span>
+            <span class="tag">Claude Code</span>
+            <span class="tag">Codex</span>
+            <span class="tag">Synthétiseurs modulaires</span>
+          </div>
+        </div>
+
+        <div>
+          <h5>Langues</h5>
+          <div class="skills">
+            <span class="tag">Français</span>
+            <span class="tag">English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── CONTACT ─────────── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--inv-mid);display:block;margin-bottom:24px">07 — Contact</span>
+
+    <div class="grid">
+      <div>
+        <a class="email" href="mailto:ateliertn@gmail.com">ateliertn@gmail.com</a>
+      </div>
+      <div>
+        <h5>Canaux</h5>
+        <a href="tel:+15147771359" class="channel">+1 514 777 1359 <span>Téléphone</span></a>
+        <a href="assets/CV_Tuan_Nguyen_2025.pdf" target="_blank" rel="noopener" class="channel">CV — PDF <span>Télécharger</span></a>
+        <a href="https://www.linkedin.com/in/tuan-nguyen-82aa43407/" target="_blank" rel="noopener" class="channel">LinkedIn <span>Profil</span></a>
+        <a href="#top" class="channel">Retour en haut <span>↑</span></a>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>© 2026 — Tuan Nguyen</span>
+      <span>Portfolio v.2026.01</span>
+      <span>Montréal · 45.5°N</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ─────────── LIGHTBOX ─────────── -->
+<div class="lb" id="lightbox" aria-hidden="true">
+  <button class="close" id="lbClose">Fermer · Esc</button>
+  <button class="nav prev" id="lbPrev" aria-label="Précédent">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nav next" id="lbNext" aria-label="Suivant">›</button>
+  <div class="counter" id="lbCount"></div>
+</div>
+
+<script>
+  // Clock with MTL time
+  function tick(){
+    const now = new Date();
+    const opts = {hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montreal'};
+    const t = now.toLocaleTimeString('fr-CA', opts);
+    document.getElementById('clock').textContent = 'MTL · ' + t;
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Nav scrolled state
+  const nav = document.getElementById('topnav');
+  const onScroll = () => {
+    if (window.scrollY > 30) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.shot, .specs, .split, h3.project, .lede, .index table');
+  revealEls.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // Lightbox
+  const shots = Array.from(document.querySelectorAll('.shot[data-lb]'));
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let lbIndex = 0;
+
+  function openLb(i){
+    lbIndex = i;
+    const img = shots[i].querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCount.textContent = String(i+1).padStart(2,'0') + ' / ' + String(shots.length).padStart(2,'0');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  function nav_lb(d){
+    lbIndex = (lbIndex + d + shots.length) % shots.length;
+    openLb(lbIndex);
+  }
+  shots.forEach((s, i) => s.addEventListener('click', () => openLb(i)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => nav_lb(-1));
+  document.getElementById('lbNext').addEventListener('click', () => nav_lb(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  window.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') nav_lb(-1);
+    if (e.key === 'ArrowRight') nav_lb(1);
+  });
+</script>
+
+</body>
+</html>
